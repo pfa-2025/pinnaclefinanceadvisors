@@ -27,8 +27,8 @@ export function AdminSidebar({
   }
 
   const content = (
-    <div className="flex h-full w-full max-w-[290px] flex-col bg-primary px-5 py-6 text-white shadow-premium">
-      <div className="flex items-center justify-between">
+    <div className="flex h-full w-full max-w-[290px] flex-col overflow-y-auto overscroll-contain bg-primary px-5 py-6 text-white shadow-premium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex shrink-0 items-center justify-between">
         <div>
           <p className="mb-3 text-xs uppercase tracking-[0.3em] text-accent-soft">Admin</p>
           <BrandLogo href="/admin/dashboard" dark />
@@ -43,7 +43,7 @@ export function AdminSidebar({
         </button>
       </div>
 
-      <nav className="mt-10 space-y-1">
+      <nav className="mt-10 shrink-0 space-y-1">
         {adminNavigation.map((item) => {
           const active = pathname === item.href;
           const Icon = item.icon;
@@ -65,7 +65,9 @@ export function AdminSidebar({
         })}
       </nav>
 
-      <div className="mt-auto rounded-4xl border border-white/10 bg-white/5 p-4">
+      <div className="h-8 shrink-0" />
+
+      <div className="mt-auto shrink-0 rounded-4xl border border-white/10 bg-white/5 p-4">
         <p className="text-xs uppercase tracking-[0.24em] text-accent-soft">Security</p>
         <p className="mt-3 text-sm leading-6 text-white/74">
           Admin access is protected with role-based permissions and publication workflows.
