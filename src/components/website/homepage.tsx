@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { getObject, getString, getStringArray } from "@/lib/public-content";
 import { cn } from "@/lib/utils";
-import type { Advisor, GalleryItem, Insight, Service, Stat } from "@/types";
+import type { Advisor, GalleryItem, Insight, Service, Stat, Testimonial } from "@/types";
 
 import {
   FadeIn,
@@ -22,6 +22,7 @@ import { AnimatedNumber } from "@/components/website/animated-number";
 import { GallerySection } from "@/components/website/gallery-section";
 import { InsightCard } from "@/components/website/insight-card";
 import { LineGraph } from "@/components/website/line-graph";
+import { TestimonialCard } from "@/components/website/testimonial-card";
 import { ServiceShowcase } from "@/components/website/service-showcase";
 import { TrustMarquee } from "@/components/website/trust-marquee";
 
@@ -32,6 +33,7 @@ export function Homepage({
   insights,
   page,
   services,
+  testimonials = [],
 }: {
   advisors: Advisor[];
   galleryItems: GalleryItem[];
@@ -39,6 +41,7 @@ export function Homepage({
   insights: Insight[];
   page?: Record<string, unknown>;
   services: Service[];
+  testimonials?: Testimonial[];
 }) {
   const hero = getObject(page?.hero);
   const marquee = getObject(page?.marquee);
@@ -67,6 +70,7 @@ export function Homepage({
       <JourneySection journey={journey} />
       <GallerySection items={galleryItems} content={galleryContent} />
       <InsightsSection insights={insights} insightsContent={insightsContent} />
+      <FeedbackSection testimonials={testimonials} />
       <FinalCtaSection finalCta={finalCta} />
     </>
   );
@@ -496,6 +500,30 @@ function InsightsSection({
             </div>
           </div>
         ) : null}
+      </div>
+    </section>
+  );
+}
+
+function FeedbackSection({ testimonials }: { testimonials: Testimonial[] }) {
+  if (testimonials.length === 0) return null;
+
+  return (
+    <section className="section-space px-4 sm:px-6 lg:px-10">
+      <div className="container-shell">
+        <SectionHeading
+          eyebrow="CLIENT FEEDBACK"
+          title="What our clients say."
+          description="Honest words from the people we've had the privilege of advising."
+        />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {testimonials.slice(0, 6).map((testimonial) => (
+            <TestimonialCard key={testimonial.id} testimonial={testimonial} />
+          ))}
+        </div>
+        <div className="mt-10">
+          <ButtonLink href="/feedback">Share Your Feedback</ButtonLink>
+        </div>
       </div>
     </section>
   );

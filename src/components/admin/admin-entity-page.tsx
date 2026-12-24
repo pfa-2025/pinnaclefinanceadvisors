@@ -13,6 +13,7 @@ import {
   sanitizeArrayInput,
 } from "@/lib/admin-format";
 
+import { AdminSelect } from "@/components/admin/admin-select";
 import { ContentPanel } from "@/components/admin/content-panel";
 import { type AdminTableRow, DataTable } from "@/components/admin/data-table";
 
@@ -303,22 +304,15 @@ export function AdminEntityPage<TItem, TForm extends Record<string, unknown>, TE
 
               if (field.type === "select") {
                 return (
-                  <label key={field.name} className="block">
+                  <div key={field.name} className="block">
                     <span className="mb-2 block text-sm font-medium text-primary">{field.label}</span>
-                    <select
+                    <AdminSelect
                       value={String(value ?? "")}
+                      options={options}
                       disabled={field.readOnly}
-                      onChange={(event) => updateFormField(field.name, event.target.value || null)}
-                      className={inputClassName}
-                    >
-                      <option value="">Select an option</option>
-                      {options.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                      onChange={(next) => updateFormField(field.name, next || null)}
+                    />
+                  </div>
                 );
               }
 

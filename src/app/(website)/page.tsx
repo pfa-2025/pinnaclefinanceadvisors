@@ -1,6 +1,6 @@
 import { Homepage } from "@/components/website/homepage";
 import { buildMetadata } from "@/lib/metadata";
-import { getHomepageContent, getObject, getPublicGallery, getPublicSeo } from "@/lib/public-content";
+import { getHomepageContent, getObject, getPublicGallery, getPublicSeo, getPublicTestimonials } from "@/lib/public-content";
 
 import { JsonLd } from "@/components/shared/json-ld";
 
@@ -15,9 +15,10 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [homepage, galleryItems, seo] = await Promise.all([
+  const [homepage, galleryItems, testimonials, seo] = await Promise.all([
     getHomepageContent(),
     getPublicGallery(),
+    getPublicTestimonials(),
     getPublicSeo("PAGE", "home"),
   ]);
 
@@ -31,6 +32,7 @@ export default async function HomePage() {
         insights={homepage.insights}
         page={getObject(homepage.page?.contentJson)}
         services={homepage.services}
+        testimonials={testimonials}
       />
     </>
   );

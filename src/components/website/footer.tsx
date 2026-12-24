@@ -89,6 +89,7 @@ export async function Footer() {
       <div className="container-shell relative mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:justify-between">
         <p>© 2026 Pinnacle Finance Advisors. All rights reserved.</p>
         <div className="flex gap-6">
+          <Link href="/feedback">Feedback</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms &amp; Conditions</Link>
         </div>
